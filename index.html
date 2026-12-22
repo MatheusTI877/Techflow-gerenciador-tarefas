@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>TechFlow - Tarefas</title>
+<style>
+body{font-family:Arial;background:#f1f4f9;padding:30px}
+h1{color:#17365d}
+input,button{padding:10px;margin:5px}
+button{background:#1769c2;color:white;border:0;cursor:pointer}
+.board{display:flex;gap:15px;margin-top:25px}
+.column{background:white;padding:15px;width:33%;border-radius:8px}
+.task{background:#e8eef6;padding:12px;margin:10px 0;border-radius:6px}
+</style>
+</head>
+<body>
+
+<h1>TechFlow - Gerenciador de Tarefas</h1>
+
+<input id="task" placeholder="Digite uma tarefa">
+<button onclick="addTask()">Adicionar</button>
+
+<div class="board">
+<div class="column">
+<h2>A Fazer</h2>
+<div id="todo"></div>
+</div>
+
+<div class="column">
+<h2>Em Progresso</h2>
+<div id="progress"></div>
+</div>
+
+<div class="column">
+<h2>Concluído</h2>
+<div id="done"></div>
+</div>
+</div>
+
+<script>
+function addTask(){
+let value=document.getElementById("task").value;
+if(value.trim()=="")return;
+let item=document.createElement("div");
+item.className="task";
+item.innerHTML=value+
+'<br><br><button onclick="move(this)">Avançar</button>'+
+'<button onclick="this.parentElement.remove()">Excluir</button>';
+document.getElementById("todo").appendChild(item);
+document.getElementById("task").value="";
+}
+
+function move(button){
+let item=button.parentElement;
+let columns=["todo","progress","done"];
+let current=columns.indexOf(item.parentElement.id);
+if(current<2){
+document.getElementById(columns[current+1]).appendChild(item);
+}
+}
+</script>
+
+</body>
+</html>
+
